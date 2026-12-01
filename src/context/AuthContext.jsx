@@ -17,6 +17,7 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
 import { auth } from "../firebase";
 import { ensureUserDoc } from "../utils/ensureUserDocs";
+import { isDemoUser } from "../constants/demo";
 
 const AuthContext = createContext(null);
 
@@ -120,6 +121,7 @@ export function AuthProvider({ children }) {
 
   const changePassword = async (newPassword) => {
     if (!auth.currentUser) throw new Error("No authenticated user");
+    if (isDemoUser(auth.currentUser)) throw new Error("Password changes are turned off for the demo account.");
     await updatePassword(auth.currentUser, newPassword);
     return true;
   }
