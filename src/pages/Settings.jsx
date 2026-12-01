@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { doc, updateDoc } from "firebase/firestore";
 import { signOut } from "firebase/auth";
 import { db, auth } from "../firebase";
+import { isDemoUser } from "../constants/demo";
 
 export default function Settings() {
     const { user } = useAuth();
@@ -17,6 +18,7 @@ export default function Settings() {
     const name = user?.displayName?.trim() || "(not set)";
     const email = user?.email || "-";
     const verified = !!user?.emailVerified;
+    const isDemo = isDemoUser(user);
 
     const initials = useMemo(() => {
         if (user?.displayName) {
@@ -28,7 +30,7 @@ export default function Settings() {
 
     // ---- Delete account handler ----
     const handleDeleteAccount = async () => {
-        if (!user) return;
+        if (!user || isDemo) return;
 
         const confirmed = window.confirm(
             "Are you sure? You will be logged out and unable to access your account again."
@@ -99,7 +101,12 @@ export default function Settings() {
                     </div>
                 ))}
 
-                {/* Action Buttons */}
+                {/* Action Buttons (hidden for the shared demo account) */}
+                {isDemo ? (
+                    <p className="mt-6 text-sm text-gray-600">
+                        Password changes and account deletion are turned off for the demo account.
+                    </p>
+                ) : (
                 <div className="flex justify-center mt-6 gap-3">
                     <Link
                         to="/change-password"
@@ -115,6 +122,7 @@ export default function Settings() {
                         Delete Account
                     </button>
                 </div>
+                )}
             </div>
         </section>
     );
