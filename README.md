@@ -1,59 +1,86 @@
-# **GoalTracker ✨**
+# GoalTracker ✨
 
-A clean React + Vite app to create, organize, and complete your goals. Finishing goals earns points and unlocks badges. Organize by category for easy focus.
+A team goal-tracking web app built with React, Vite, Tailwind CSS and Firebase. Create personal goals, earn points and badges for finishing them, and compete with friends in group leaderboards.
 
-✨ Features
+**🔗 Live demo:** [goaltracker-web.vercel.app](https://goaltracker-web.vercel.app)
 
-➕ Create, ✏️ edit, 🗑️ delete goals
+Click **Try the demo** on the login page to look around without creating an account.
 
-✅ Mark goals as completed (earns 1 point)
+## 👩‍💻 My role
 
-🗂️ Categories for grouping/filtering
+GoalTracker was a three-person team project with [@EdissonGP11](https://github.com/EdissonGP11) and [@DrewCal675](https://github.com/DrewCal675). I ([@Mcgumoon](https://github.com/Mcgumoon)) wrote most of the app (32 of 36 commits), merged the team's branches, and deployed it on Vercel.
 
-🏅 Badges (simple logic, easy to extend)
+**What I built**
+- **Authentication:** register, login, logout, forgot password, change password and email verification with Firebase Auth
+- **Goals:** create, edit and delete goals, points and badges, categories and due-date sorting
+- **Goal history:** recent-goal filtering, a completed-goals history page, and auto-hiding completed goals after 48 hours
+- **Groups:** creating and joining groups and the group page logic
+- **Account settings:** the Delete Account feature, plus the demo login
+- **Project setup and deployment:** initial React + Vite setup, merging branches, Vercel config
 
-🎨 Tailwind UI, minimal and responsive
+**What my teammates built**
+- **@EdissonGP11:** Tailwind styling, the UI overhaul (current/completed sections, empty states) and the styled group dashboard with inline leaderboard
+- **@DrewCal675:** the Delete Account button in Settings
 
-🧭 Branches
+## ✨ Features
 
-This repo uses three working branches: ash_code, eg_code, and main.
+- ➕ Create, ✏️ edit and 🗑️ delete goals
+- ✅ Mark goals as completed (each one earns 1 point)
+- 🗂️ Categories for grouping and filtering
+- 🏅 Badges for reaching point milestones
+- 👥 Groups with a shared leaderboard
+- 🔐 Email/password and Google sign-in, with email verification
+- 🎨 Responsive Tailwind UI
 
-🚀 Quick Start
-# 1) install
-npm install
+## 🧰 Tech stack
 
-# 2) run dev server
-npm run dev
+React · Vite · Tailwind CSS · Firebase Authentication · Cloud Firestore · Vercel
 
-# 3) build / preview
-npm run build
-npm run preview
+## 🚀 Quick start
 
-🔐 Environment (.env)
+```bash
+npm install      # install dependencies
+npm run dev      # start the dev server
+npm run build    # production build
+npm run preview  # preview the build
+```
 
-Create a .env (or .env.local) at the project root with your Firebase web credentials. 
+## 🔐 Environment variables
 
-# Firebase Web App ( use *your* values)
-VITE_FIREBASE_API_KEY = your credentials
-VITE_FIREBASE_AUTH_DOMAIN = your credentials
-VITE_FIREBASE_PROJECT_ID = your credentials
-VITE_FIREBASE_STORAGE_BUCKET = your credentials
-VITE_FIREBASE_MESSAGING_SENDER_ID = your credentials
-VITE_FIREBASE_APP_ID = your credentials
-VITE_FIREBASE_MEASUREMENT_ID = your credentials
+Create a `.env.local` file in the project root with your Firebase web app values:
 
+```
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+VITE_FIREBASE_MEASUREMENT_ID=
 
-🗂️ Project Structure (high level)
+# Optional: shows the "Try the demo" button (use a verified account)
+VITE_DEMO_EMAIL=
+VITE_DEMO_PASSWORD=
+```
+
+## 🗂️ Project structure
+
+```
 src/
-  components/   # UI pieces like GoalForm, GoalList, BadgePanel, CategoryFilter
-  hooks/        # useGoals, etc.
+  components/   # UI pieces: goals, groups, user, navbar
+  constants/    # app constants and demo account config
   context/      # Auth context
-  firebase.js   # app/bootstrap
+  hooks/        # useGoals, useGroups
+  pages/        # Dashboard, Groups, Settings, Login, Register...
+  routes/       # ProtectedRoute
+  firebase.js   # Firebase setup
   App.jsx
   main.jsx
-public/
+```
 
-🧱 Data Model (example)
+## 🧱 Data model (goal example)
+
+```json
 {
   "title": "Study Chapter 5",
   "notes": "Focus on proofs",
@@ -64,15 +91,15 @@ public/
   "updatedAt": "serverTimestamp",
   "pointsAwarded": 0
 }
+```
 
-🖼️ Screenshots
+## 🖼️ Screenshots
 
 **Login**
-![GoalTracker – Login](./src/assets/login.png)
+![GoalTracker login](./src/assets/login.png)
 
 **Dashboard**
-![GoalTracker – Dashboard](./src/assets/dashboard.png)
-
+![GoalTracker dashboard](./src/assets/dashboard.png)
 
 **🏆 Leaderboard**
-![GoalTracker – Leader Board](./src/assets/leaderboard.png)
+![GoalTracker leaderboard](./src/assets/leaderboard.png)
