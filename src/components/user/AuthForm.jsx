@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { DEMO_ENABLED, DEMO_EMAIL, DEMO_PASSWORD } from "../../constants/demo";
 
 export default function AuthForm({ mode = "login" }) {
   const navigate = useNavigate();
@@ -39,6 +40,19 @@ export default function AuthForm({ mode = "login" }) {
     }
   };
 
+  const handleDemoLogin = async () => {
+    setError("");
+    try {
+      setSubmitting(true);
+      await login(DEMO_EMAIL, DEMO_PASSWORD);
+      navigate("/");
+    } catch {
+      setError("The demo account is unavailable right now. Please try again later.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleGoogleSignIn = async () => {
     setError("");
     try {
@@ -57,6 +71,20 @@ export default function AuthForm({ mode = "login" }) {
         <div className="rounded-xl border-2 border-rose3/40 bg-rose2/40 text-[#7a0031] text-sm px-3 py-2 text-left">
           {error}
         </div>
+      )}
+
+      {!isRegister && DEMO_ENABLED && (
+        <>
+          <button
+            type="button"
+            onClick={handleDemoLogin}
+            disabled={submitting}
+            className="btn btn-outline text-base font-semibold"
+          >
+            Try the demo (no sign-up needed)
+          </button>
+          <div className="text-sm text-center font-medium text-gray-700">or log in with your account</div>
+        </>
       )}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3 text-left">
